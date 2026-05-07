@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Simulador Fast-Fashion</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRECIO DE LA MODA — Simulador de Impacto Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-white: #f8faff;
+    --text-dark: #1a1a1a;
+    --accent-blue: #0047ab;
+    --light-blue: #eef4ff;
+    --gray-text: #64748b;
+    --border: #cbd5e1;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-white);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  .hero {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: 'AUDIT';
+    position: absolute;
+    right: -20px;
+    top: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 18vw, 280px);
+    color: rgba(0, 71, 171, 0.04);
+    letter-spacing: -10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+  }
+
+  .tag::before { content: ''; width: 30px; height: 2px; background: var(--accent-blue); }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+
+  h1 span { color: var(--accent-blue); display: block; }
+
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray-text);
+    max-width: 500px;
+    margin-top: 16px;
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+    .hero { padding: 40px 20px 30px; }
+  }
+
+  .form-panel {
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  .garment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .garment-btn {
+    border: 1px solid var(--border);
+    background: var(--light-blue);
+    color: var(--gray-text);
+    padding: 12px 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .garment-btn.active {
+    border-color: var(--accent-blue);
+    color: white;
+    background: var(--accent-blue);
+  }
+
+  input {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+
+  input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.1); }
+
+  .cta-btn {
+    background: var(--accent-blue);
+    border: none;
+    color: white;
+    padding: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+  }
+
+  .cta-btn:hover { background: #003380; }
+  .cta-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .results-panel { padding: 50px 40px; overflow-y: auto; background: rgba(0, 71, 171, 0.02); }
+
+  .loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    height: 100%;
+  }
+
+  .loading.visible { display: flex; }
+
+  .loading-ring {
+    width: 50px; height: 50px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent-blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .result-header div:first-child { font-weight: bold; }
+  .result-garment { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; margin-top: 5px; color: var(--accent-blue); }
+
+  .impact-block { border-bottom: 1px solid var(--border); padding: 25px 0; }
+
+  .bar-track { height: 6px; background: var(--border); margin: 15px 0; overflow: hidden; border-radius: 10px; }
+
+  .bar-fill { height: 100%; background: var(--accent-blue); width: 0; transition: width 1.2s cubic-bezier(0.1, 0.5, 0.2, 1); }
+
+  .metric-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; color: var(--gray-text); }
+  .metric-row span:last-child { color: var(--text-dark); font-weight: bold; }
+
+  .impact-note {
+    background: white;
+    padding: 15px;
+    border-left: 4px solid var(--accent-blue);
+    margin-top: 15px;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .animate-in { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tag">Textile Audit System</div>
+  <h1>PRECIO<span>DE LA MODA</span></h1>
+  <p class="hero-sub">Reporte de sostenibilidad y trazabilidad humana en la industria global de la confección.</p>
+</div>
+
+<div class="main">
+  <div class="form-panel">
+    <div>
+      <div class="section-label">1. Categoría de Producto</div>
+      <div class="garment-grid" id="garmentGrid">
+        <button class="garment-btn active" data-val="T-Shirt" onclick="selectGarment(this)">👕 Playera</button>
+        <button class="garment-btn" data-val="Jeans" onclick="selectGarment(this)">👖 Jeans</button>
+        <button class="garment-btn" data-val="Vestido" onclick="selectGarment(this)">👗 Vestido</button>
+        <button class="garment-btn" data-val="Tenis" onclick="selectGarment(this)">👟 Tenis</button>
+        <button class="garment-btn" data-val="Hoodie" onclick="selectGarment(this)">🧥 Sudadera</button>
+        <button class="garment-btn" data-val="Chamarra" onclick="selectGarment(this)">🧣 Chamarra</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">2. Identificar Marca</div>
+      <input type="text" id="brandInput" placeholder="Ej: Gucci, Shein, Levi's..." maxlength="40">
+      <p style="font-size: 10px; color: var(--gray-text); margin-top: 10px; font-family: 'Space Mono'; text-transform: uppercase;">
+        SUGERENCIAS: ZARA, H&M, SUPREME, NIKE, LOUIS VUITTON, UNIQLO...
+      </p>
+    </div>
+
+    <button class="cta-btn" id="analyzeBtn" onclick="initiateAnalysis()">EJECUTAR AUDITORÍA →</button>
+  </div>
+
+  <div class="results-panel" id="resultsPanel">
+    <div id="emptyState" style="text-align: center; color: var(--gray-text); margin-top: 100px;">
+      <p style="font-family: 'Space Mono'; letter-spacing: 3px;">[ ESPERANDO IDENTIFICACIÓN ]</p>
+    </div>
+
+    <div class="loading" id="loadingState">
+      <div class="loading-ring"></div>
+      <p style="font-family: 'Space Mono'; font-size: 10px; color: var(--accent-blue); font-weight: bold;">CONSULTANDO BASE DE DATOS ECOLÓGICA...</p>
+    </div>
+
+    <div id="resultContent" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+  let selectedGarment = 'T-Shirt';
+
+  function selectGarment(btn) {
+    document.querySelectorAll('.garment-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedGarment = btn.dataset.val;
+  }
+
+  function getSmartAnalysis(brand, garment) {
+    const b = brand.toLowerCase().trim();
+    
+    const brandDb = {
+      // FAST FASHION & RETAIL
+      'shein': { nivel: 'CRÍTICO', barra: 98, pais: 'China (Guangzhou)', salario: '85 USD/mes', social: 'Modelo de ultra-consumo. Jornadas de hasta 75h semanales reportadas.' },
+      'zara': { nivel: 'ALTO', barra: 82, pais: 'Marruecos / Turquía', salario: '240 USD/mes', social: 'Presión extrema en tiempos de entrega. Trazabilidad deficiente en niveles bajos de suministro.' },
+      'h&m': { nivel: 'MEDIO - ALTO', barra: 75, pais: 'Bangladesh / Etiopía', salario: '190 USD/mes', social: 'Grandes promesas de reciclaje pero volumen de producción insostenible.' },
+      'uniqlo': { nivel: 'MEDIO', barra: 65, pais: 'Vietnam / China', salario: '310 USD/mes', social: 'Mejor control de calidad, pero cuestionamientos sobre origen del algodón.' },
+      'pull&bear': { nivel: 'ALTO', barra: 84, pais: 'Bangladesh / Turquía', salario: '160 USD/mes', social: 'Moda desechable. Alta dependencia de fibras sintéticas baratas.' },
+      'bershka': { nivel: 'ALTO', barra: 85, pais: 'Bangladesh / Camboya', salario: '160 USD/mes', social: 'Ciclos de tendencia de 2 semanas. Alto impacto en desperdicio textil.' },
+      'stradivarius': { nivel: 'ALTO', barra: 83, pais: 'Turquía / India', salario: '180 USD/mes', social: 'Opacidad en la fase de teñido y tratamiento de aguas.' },
+      'forever 21': { nivel: 'CRÍTICO', barra: 92, pais: 'Sudeste Asiático', salario: '140 USD/mes', social: 'Baja transparencia. Historial de impagos a proveedores en crisis.' },
+
+      // DEPORTE & CASUAL
+      'nike': { nivel: 'MEDIO - ALTO', barra: 70, pais: 'Vietnam / Indonesia', salario: '280 USD/mes', social: 'Avances en transparencia, pero brechas salariales en fábricas tercerizadas.' },
+      'adidas': { nivel: 'MEDIO', barra: 62, pais: 'Vietnam / Camboya', salario: '320 USD/mes', social: 'Inversión en materiales sostenibles, retos en libertad sindical.' },
+      'levi\'s': { nivel: 'MEDIO', barra: 58, pais: 'Global / México', salario: '450 USD/mes', social: 'Líder en técnicas de ahorro de agua (Water<Less), trazabilidad aceptable.' },
+      'supreme': { nivel: 'ALTO', barra: 80, pais: 'China / EUA', salario: 'Variable', social: 'Modelo de escasez artificial. Muy baja transparencia sobre origen de manufactura.' },
+
+      // PREMIUM & LUJO
+      'calvin klein': { nivel: 'ALTO', barra: 78, pais: 'Etiopía / Vietnam', salario: '210 USD/mes', social: 'Propiedad de PVH. Retos en garantizar salarios dignos en África.' },
+      'tommy hilfiger': { nivel: 'ALTO', barra: 78, pais: 'Bangladesh / India', salario: '210 USD/mes', social: 'Cadena de suministro compleja con múltiples intermediarios.' },
+      'ralph lauren': { nivel: 'MEDIO - ALTO', barra: 72, pais: 'China / Vietnam', salario: '350 USD/mes', social: 'Políticas contra deforestación activas, pero opacidad en talleres de costura.' },
+      'gucci': { nivel: 'MEDIO', barra: 50, pais: 'Italia', salario: '1,100 USD/mes', social: 'Producción mayormente europea. Alto impacto en uso de pieles y químicos.' },
+      'louis vuitton': { nivel: 'MEDIO - ALTO', barra: 65, pais: 'Francia / España', salario: '1,200 USD/mes', social: 'Lujo artesanal pero con procesos químicos intensivos en marroquinería.' },
+      'prada': { nivel: 'MEDIO', barra: 60, pais: 'Italia', salario: '1,100 USD/mes', social: 'Progreso en uso de nylon reciclado (Re-Nylon). Trazabilidad moderada.' },
+      'balenciaga': { nivel: 'ALTO', barra: 75, pais: 'Italia / China', salario: '900 USD/mes', social: 'Controversias de marketing y opacidad en la línea de calzado masivo.' },
+      
+      // ANTERIORES
+      'flexi': { nivel: 'MEDIO (Local)', barra: 55, pais: 'México (León, Gto)', salario: '550 USD/mes', social: 'Fabricación local. Menor huella logística, reto en curtiduría.' }
+    };
+
+    const garmentDb = {
+      'Jeans': { agua: "7,500L", co2: "33kg", nota: "El lavado industrial del denim consume agua potable equivalente a lo que bebería una persona en 7 años." },
+      'T-Shirt': { agua: "2,700L", co2: "7.5kg", nota: "Incluso una playera sencilla requiere el agua que beberías durante 900 días para su producción." },
+      'Tenis': { agua: "4,000L", co2: "14kg", nota: "La complejidad de pegamentos y polímeros hace que su descomposición tarde más de un milenio." },
+      'Vestido': { agua: "3,500L", co2: "12kg", nota: "Las microfibras sintéticas son la principal fuente de contaminación plástica en los océanos." },
+      'Hoodie': { agua: "5,000L", co2: "21kg", nota: "La densidad del tejido requiere un proceso intensivo de secado y teñido químico." },
+      'Chamarra': { agua: "6,000L", co2: "25kg", nota: "Los acabados impermeables suelen contener químicos permanentes (PFAS) nocivos." }
+    };
+
+    // Buscador flexible (encuentra "Levi's" aunque escriban "levis")
+    let bKey = Object.keys(brandDb).find(key => b.replace(/['&]/g, '').includes(key.replace(/['&]/g, '')) || key.includes(b));
+    
+    let bData = bKey ? brandDb[bKey] : {
+      nivel: 'RIESGO ESTÁNDAR', barra: 75, pais: 'Global / No especificado', salario: 'Variable', social: 'Información pública insuficiente para verificar estándares de ética laboral.'
+    };
+
+    const gData = garmentDb[selectedGarment];
+
+    return {
+      titulo: selectedGarment.toUpperCase(),
+      marca: brand.toUpperCase(),
+      nivel: bData.nivel,
+      barra: bData.barra,
+      ambiental: gData,
+      social: bData
+    };
+  }
+
+  function initiateAnalysis() {
+    const brand = document.getElementById('brandInput').value.trim();
+    if (!brand) return alert("Por favor, ingrese el nombre de una marca.");
+
+    const btn = document.getElementById('analyzeBtn');
+    btn.disabled = true;
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('resultContent').style.display = 'none';
+    document.getElementById('loadingState').classList.add('visible');
+
+    setTimeout(() => {
+      const data = getSmartAnalysis(brand, selectedGarment);
+      document.getElementById('loadingState').classList.remove('visible');
+      renderUI(data);
+      document.getElementById('resultContent').style.display = 'block';
+      btn.disabled = false;
+    }, 1500);
+  }
+
+  function renderUI(d) {
+    const container = document.getElementById('resultContent');
+    container.innerHTML = `
+      <div class="result-header animate-in">
+        <div style="color: var(--accent-blue); font-family: 'Space Mono'; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">Auditoría Finalizada: ${d.marca}</div>
+        <div class="result-garment">${d.titulo}</div>
+        <div style="font-size: 14px; margin-top: 10px; color: var(--gray-text)">CALIFICACIÓN DE RIESGO: <span style="color: var(--accent-blue); font-weight: bold;">${d.nivel}</span></div>
+      </div>
+
+      <div class="impact-block animate-in" style="animation-delay: 0.2s">
+        <div class="section-label">Impacto Ambiental por Unidad</div>
+        <div class="bar-track"><div class="bar-fill" id="barEnv" style="width: 0%"></div></div>
+        <div class="metric-row"><span>Consumo de Agua Potable</span><span>${d.ambiental.agua}</span></div>
+        <div class="metric-row"><span>Huella de Carbono (CO2e)</span><span>${d.ambiental.co2}</span></div>
+        <div class="impact-note">${d.ambiental.nota}</div>
+      </div>
+
+      <div class="impact-block animate-in" style="animation-delay: 0.4s">
+        <div class="section-label">Dimensiones Sociales y Éticas</div>
+        <div class="bar-track"><div class="bar-fill" id="barSoc" style="width: 0%; filter: saturate(0.5)"></div></div>
+        <div class="metric-row"><span>Base de Operación</span><span>${d.social.pais}</span></div>
+        <div class="metric-row"><span>Compensación Mensual Est.</span><span>${d.social.salario}</span></div>
+        <div class="impact-note">${d.social.social}</div>
+      </div>
+    `;
+    
+    setTimeout(() => {
+      document.getElementById('barEnv').style.width = d.barra + "%";
+      document.getElementById('barSoc').style.width = (d.barra - 10) + "%";
+    }, 100);
+  }
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
